@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FERKON — Мангали з металу 4 мм і 5 мм та мангали з пічкою</title>
+  <style>
+    :root {
+      --bg-main: #111214;
+      --bg-card: #1a1c20;
+      --bg-card-2: #22252b;
+      --text-main: #f4f4f2;
+      --text-muted: #b5b8be;
+      --accent: #e85d22;
+      --accent-hover: #ff7033;
+      --border: #2e323a;
+      --ok: #2ea043;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 18, 20, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    .hero {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .perk {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .photo-box {
+      background: transparent ;
+      border: none;
+      border-none;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0px;
+      color: var(--text-muted);
+      font-size: 12px;
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .specs {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: grid;
+      gap: 4px;
+    }
+
+    .order-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+      max-width: 640px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 14px;
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--ok);
+      min-height: 20px;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      gap: 8px;
+    }
+
+    footer {
+      padding: 24px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">FERKON</a>
+      <nav class="nav-links">
+        <a href="#models">Моделі та ціни</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#order">Замовити</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <a href="#order" class="btn btn-primary">Замовити</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Мангали FERKON — метал 4 мм і 5 мм та мангали з пічкою</h1>
+        <p>
+          Власне виробництво практичних мангалів для двору й відпочинку. Ціни стартують від <strong>4 600 грн</strong>.
+          Відправка по Україні <strong>Новою поштою без передоплати</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#models" class="btn btn-primary">Обрати мангал</a>
+          <a href="https://www.instagram.com/ferkon_?lqvp=MTdpdnR3Zm12dzB0aQ==" target="_blank" rel="noopener" class="btn btn-outline">Написати в Instagram</a>
+          <a href="tel:+380680989798" class="btn btn-outline">068 098 97 98</a>  <a href="tel:+380965407477" class="btn btn-outline">096 540 74 77</a>
+        </div>
+        <div class="perks">
+          <div class="perk"><strong>Відправка без передоплати</strong><br />Доставка по Україні Новою поштою</div>
+          <div class="perk"><strong>Сталь 4 мм і 5 мм</strong><br />Міцна конструкція та термостійке покриття</div>
+          <div class="perk"><strong>Повна комплектація</strong><br />Решітка-гриль, совок, кочерга (у 5 мм і пічці — підставка під казан)</div>
+         
+        </div>
+      </div>
+    </section>
+
+    <section id="models">
+      <div class="container">
+        <h2 class="section-title">Моделі та ціни</h2>
+        <p class="section-sub">Оберіть категорію, щоб переглянути актуальні ціни та комплектацію.</p>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-filter="all">Усі моделі (14)</button>
+          <button class="tab-btn" data-filter="4mm">4 мм • 8 шампурів (6)</button>
+          <button class="tab-btn" data-filter="5mm">5 мм • 13 шампурів (4)</button>
+          <button class="tab-btn" data-filter="pichka">З пічкою (4)</button>
+        </div>
+
+        <div class="grid" id="models-grid">
+          <!-- 4 мм -->
+          <article class="card" data-category="4mm">
+            <div class="photo-box"><img src="4600.png" alt="Мангал 4 мм за 4600 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: 4600.png'" /></div>
+            <div>
+              <div class="price">4 600 грн</div>
+              <h3>Модель 4 мм (№1)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 4 мм • на 8 шампурів</li>
+                
+                <li>У комплекті: решітка-гриль, совок, кочерга</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал 4 мм (№1) — 4 600 грн">Обрати для замовлення</button>
+          </article>
+
+          <article class="card" data-category="4mm">
+            <div class="photo-box"><6200K.png" alt="Мангал 4 мм за 6200 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: 6200K.png'" /></div>
+            <div>
+              <dv class="price">6 200 грн</div>
+              <h3>Модель 4 мм (№2)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 4 мм • на 8 шампурів</li>
+            
+                <li>У комплекті: решітка-гриль, совок, кочерга</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал 4 мм (№2) — 6 200 грн">Обрати для замовлення</button>
+          </article>
+
+          <article class="card" data-category="4mm">
+            <div class="photo-box"><img src="images/4mm-6200Т.png" alt="Мангал 4 мм за 6200 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/4mm-6200Т.png'" /></div>
+            <div>
+              <div class="price">6 200 грн</div>
+              <h3>Модель 4 мм (№3)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 4 мм • на 8 шампурів</li>
+                
+                <li>У комплекті: решітка-гриль, совок, кочерга</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал 4 мм (№3) — 6 200 грн">Обрати для замовлення</button>
+          </article>
+
+          <article class="card" data-category="4mm">
+            <div class="photo-box"><img src="images/4mm-6500.jpg" alt="Мангал 4 мм за 6500 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/4mm-6500.jpg'" /></div>
+            <div>
+              <div class="price">6 500 грн</div>
+              <h3>Модель 4 мм (№4)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 4 мм • на 8 шампурів</li>
+               
+                <li>У комплекті: решітка-гриль, совок, кочерга</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал 4 мм (№4) — 6 500 грн">Обрати для замовлення</button>
+          </article>
+
+          <article class="card" data-category="4mm">
+            <div class="photo-box"><img src="images/4mm-6550.jpg" alt="Мангал 4 мм за 6550 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/4mm-6550.jpg'" /></div>
+            <div>
+              <div class="price">6 550 грн</div>
+              <h3>Модель 4 мм (№5)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 4 мм • на 8 шампурів</li>
+                
+                <li>У комплекті: решітка-гриль, совок, кочерга</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал 4 мм (№5) — 6 550 грн">Обрати для замовлення</button>
+          </article>
+
+          <article class="card" data-category="4mm">
+            <div class="photo-box"><img src="images/4mm-6850.jpg" alt="Мангал 4 мм за 6850 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/4mm-6850.jpg'" /></div>
+            <div>
+              <div class="price">6 850 грн</div>
+              <h3>Модель 4 мм (№6)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 4 мм • на 8 шампурів</li>
+                
+                <li>У комплекті: решітка-гриль, совок, кочерга</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал 4 мм (№6) — 6 850 грн">Обрати для замовлення</button>
+          </article>
+
+          <!-- 5 мм -->
+          <article class="card" data-category="5mm">
+            <div class="photo-box"><img src="images/5mm-7500.jpg" alt="Мангал 5 мм за 7500 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/5mm-7500.jpg'" /></div>
+            <div>
+              <div class="price">7 500 грн</div>
+              <h3>Модель 5 мм (№1)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 5 мм • на 13 шампурів</li>
+                <li>Комплект: решітка-гриль, підставка під казан, совок, кочерга</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал 5 мм (№1) — 7 500 грн">Обрати для замовлення</button>
+          </article>
+
+          <article class="card" data-category="5mm">
+            <div class="photo-box"><img src="images/5mm-8600.jpg" alt="Мангал 5 мм за 8600 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/5mm-8600.jpg'" /></div>
+            <div>
+              <div class="price">8 600 грн</div>
+              <h3>Модель 5 мм (№2)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 5 мм • на 13 шампурів</li>
+                <li>Комплект: решітка-гриль, підставка під казан, совок, кочерга</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал 5 мм (№2) — 8 600 грн">Обрати для замовлення</button>
+          </article>
+
+          <article class="card" data-category="5mm">
+            <div class="photo-box"><img src="images/5mm-8950.jpg" alt="Мангал 5 мм за 8950 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/5mm-8950.jpg'" /></div>
+            <div>
+              <div class="price">8 950 грн</div>
+              <h3>Модель 5 мм (№3)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 5 мм • на 13 шампурів</li>
+                <li>Комплект: решітка-гриль, підставка під казан, совок, кочерга</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал 5 мм (№3) — 8 950 грн">Обрати для замовлення</button>
+          </article>
+
+          <article class="card" data-category="5mm">
+            <div class="photo-box"><img src="images/5mm-9400.jpg" alt="Мангал 5 мм за 9400 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/5mm-9400.jpg'" /></div>
+            <div>
+              <div class="price">9 400 грн</div>
+              <h3>Модель 5 мм (№4)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 5 мм • на 13 шампурів</li>
+                <li>Комплект: решітка-гриль, підставка під казан, совок, кочерга</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал 5 мм (№4) — 9 400 грн">Обрати для замовлення</button>
+          </article>
+
+          <!-- З пічкою -->
+          <article class="card" data-category="pichka">
+            <div class="photo-box"><img src="images/pichka-4mm-10500-a.jpg" alt="Мангал з пічкою 4 мм за 10500 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/pichka-4mm-10500-a.jpg'" /></div>
+            <div>
+              <div class="price">10 500 грн</div>
+              <h3>Мангал з пічкою 4 мм (№1)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 4 мм • з пічкою</li>
+                <li>Комплект: решітка-гриль, кочерга, совок</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал з пічкою 4 мм (№1) — 10 500 грн">Обрати для замовлення</button>
+          </article>
+
+          <article class="card" data-category="pichka">
+            <div class="photo-box"><img src="images/pichka-4mm-10500-b.jpg" alt="Мангал з пічкою 4 мм за 10500 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/pichka-4mm-10500-b.jpg'" /></div>
+            <div>
+              <div class="price">10 500 грн</div>
+              <h3>Мангал з пічкою 4 мм (№2)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 4 мм • з пічкою</li>
+                <li>Комплект: решітка-гриль, кочерга, совок</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал з пічкою 4 мм (№2) — 10 500 грн">Обрати для замовлення</button>
+          </article>
+
+          <article class="card" data-category="pichka">
+            <div class="photo-box"><img src="images/pichka-5mm-13200-a.jpg" alt="Мангал з пічкою 5 мм за 13200 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/pichka-5mm-13200-a.jpg'" /></div>
+            <div>
+              <div class="price">13 200 грн</div>
+              <h3>Мангал з пічкою 5 мм (№1)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 5 мм • з пічкою</li>
+                <li>Комплект: решітка-гриль, підставка під казан, кочерга, совок</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал з пічкою 5 мм (№1) — 13 200 грн">Обрати для замовлення</button>
+          </article>
+
+          <article class="card" data-category="pichka">
+            <div class="photo-box"><img src="images/pichka-5mm-13200-b.jpg" alt="Мангал з пічкою 5 мм за 13200 грн" onerror="this.style.display='none'; this.parentElement.textContent='Фото: images/pichka-5mm-13200-b.jpg'" /></div>
+            <div>
+              <div class="price">13 200 грн</div>
+              <h3>Мангал з пічкою 5 мм (№2)</h3>
+              <ul class="specs">
+                <li>Товщина металу: 5 мм • з пічкою</li>
+                <li>Комплект: решітка-гриль, підставка під казан, кочерга, совок</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-model" data-model="Мангал з пічкою 5 мм (№2) — 13 200 грн">Обрати для замовлення</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="delivery">
+      <div class="container">
+        <h2 class="section-title">Доставка та оплата</h2>
+        <p class="section-sub">
+          Відправляємо по всій Україні <strong>Новою поштою без передоплати</strong>. Підкажемо потрібну модель, наявність та деталі відправки у переписці або телефоном.
+        </p>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="container">
+        <h2 class="section-title">Швидке замовлення</h2>
+        <p class="section-sub">Заповніть поля — текст заявки скопіюється автоматично, щоб ви могли швидко надіслати його в Instagram або месенджер.</p>
+
+        <form class="order-box" id="order-form">
+          <label>
+            Модель мангала
+            <select id="model-select">
+              <option value="Мангал 4 мм (№1) — 4 600 грн">Мангал 4 мм (№1) — 4 600 грн</option>
+              <option value="Мангал 4 мм (№2) — 6 200 грн">Мангал 4 мм (№2) — 6 200 грн</option>
+              <option value="Мангал 4 мм (№3) — 6 200 грн">Мангал 4 мм (№3) — 6 200 грн</option>
+              <option value="Мангал 4 мм (№4) — 6 500 грн">Мангал 4 мм (№4) — 6 500 грн</option>
+              <option value="Мангал 4 мм (№5) — 6 550 грн">Мангал 4 мм (№5) — 6 550 грн</option>
+              <option value="Мангал 4 мм (№6) — 6 850 грн">Мангал 4 мм (№6) — 6 850 грн</option>
+              <option value="Мангал 5 мм (№1) — 7 500 грн">Мангал 5 мм (№1) — 7 500 грн</option>
+              <option value="Мангал 5 мм (№2) — 8 600 грн">Мангал 5 мм (№2) — 8 600 грн</option>
+              <option value="Мангал 5 мм (№3) — 8 950 грн">Мангал 5 мм (№3) — 8 950 грн</option>
+              <option value="Мангал 5 мм (№4) — 9 400 грн">Мангал 5 мм (№4) — 9 400 грн</option>
+              <option value="Мангал з пічкою 4 мм (№1) — 10 500 грн">Мангал з пічкою 4 мм (№1) — 10 500 грн</option>
+              <option value="Мангал з пічкою 4 мм (№2) — 10 500 грн">Мангал з пічкою 4 мм (№2) — 10 500 грн</option>
+              <option value="Мангал з пічкою 5 мм (№1) — 13 200 грн">Мангал з пічкою 5 мм (№1) — 13 200 грн</option>
+              <option value="Мангал з пічкою 5 мм (№2) — 13 200 грн">Мангал з пічкою 5 мм (№2) — 13 200 грн</option>
+            </select>
+          </label>
+          <label>
+            Ваше ім'я
+            <input type="text" id="client-name" placeholder="Наприклад, Олександр" required />
+          </label>
+          <label>
+            Телефон
+            <input type="tel" id="client-phone" placeholder="096 000 00 00" required />
+          </label>
+          <label>
+            Місто та відділення Нової пошти
+            <input type="text" id="client-city" placeholder="Місто, відділення №..." />
+          </label>
+          <button type="submit" class="btn btn-primary">Сформувати та скопіювати заявку</button>
+          <div class="status" id="order-status"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <h2 class="section-title">Контакти FERKON</h2>
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <strong>Телефони</strong>
+            <a href="tel:+380680989798">068 098 97 98</a>
+            <a href="tel:+380965407477">096 540 74 77</a>
+          </div>
+          <div class="contact-card">
+            <strong>Instagram</strong>
+            <a href="https://www.instagram.com/ferkon_?lqvp=MTdpdnR3Zm12dzB0aQ==" target="_blank" rel="noopener">Перейти в Instagram @ferkon_</a>
+          </div>
+          <div class="contact-card">
+            <strong>Facebook</strong>
+            <a href="https://www.facebook.com/share/1EQBZ8Vsw3/?mibextid=wwXIfr" target="_blank" rel="noopener">Сторінка у Facebook</a>
+          </div>
+          <div class="contact-card">
+            <strong>OLX</strong>
+            <a href="https://m.olx.ua/d/uk/obyavlenie/rozprodazha-mangal-gril-velikiy-asortiment-top-yakst-metal-5-mm-IDYS4TQ.html?fbclid=IwVERDUAWOX5VleHRuA2FlbQIxMABwZG9mBWZkaWQWUUJiP-0YZzERnTVhHn4IBGKpY8-jyXNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR-z7dGlelBbiJigRsy64v4rYNJio6J2DLtWy_aEr9FqGz87wD91VIBS0xUuZg_aem_wFrkT5r4aA98IMQPVPD1iw" target="_blank" rel="noopener">Оголошення на OLX</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">FERKON • Мангали власного виробництва • Відправка Новою поштою по Україні без передоплати</div>
+  </footer>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.card');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+        });
+      });
+    });
+
+    const modelSelect = document.getElementById('model-select');
+    document.querySelectorAll('.select-model').forEach(btn => {
+      btn.addEventListener('click', () => {
+        modelSelect.value = btn.dataset.model;
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    const form = document.getElementById('order-form');
+    const statusEl = document.getElementById('order-status');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = [
+        'Заявка FERKON:',
+        'Модель: ' + modelSelect.value,
+        'Ім\'я: ' + document.getElementById('client-name').value.trim(),
+        'Телефон: ' + document.getElementById('client-phone').value.trim(),
+        'Нова пошта: ' + (document.getElementById('client-city').value.trim() || 'уточнити')
+      ].join('\n');
+
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = 'Текст заявки скопійовано. Вставте його в повідомлення в Instagram або зателефонуйте.';
+      } catch {
+        statusEl.textContent = text;
+      }
+    });
+  </script>
+</body>
+</html>
